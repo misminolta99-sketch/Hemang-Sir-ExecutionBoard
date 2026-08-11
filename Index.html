@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Execution Board · Minolta Chem</title>
+<meta name="description" content="Rahul Jain sir's BMP action points, filtered to 80/20, committed weekly with a deadline." />
+<meta name="theme-color" content="#E6E9EC" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 fill=%22%231E2731%22/><rect x=%227%22 y=%227%22 width=%2218%22 height=%2218%22 fill=%22none%22 stroke=%22%23D98A0B%22 stroke-width=%223%22/></svg>" />
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root{
+  --ground:#E6E9EC; --plate:#FFF; --ink:#14181D; --steel:#5B6672; --rule:#C9D0D6;
+  --safety:#1B5FA8; --amber:#D98A0B; --green:#2F7D57; --rust:#A83B22;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;padding:20px 16px 70px;
+  -webkit-text-size-adjust:100%;}
+.wrap{max-width:1000px;margin:0 auto;}
+
+header.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;
+  border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:22px;flex-wrap:wrap;}
+h1{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:38px;letter-spacing:.02em;
+  line-height:.95;text-transform:uppercase;margin:0;}
+.sub{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--steel);margin-top:5px;}
+.meta{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--steel);text-align:right;line-height:1.8;}
+.headtools{display:flex;gap:6px;justify-content:flex-end;margin-top:8px;}
+
+h2.eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--steel);display:flex;align-items:center;gap:10px;margin:0 0 9px;}
+h2.eyebrow:after{content:'';flex:1;height:1px;background:var(--rule);}
+.note{font-size:12.5px;color:var(--steel);margin:-2px 0 12px;max-width:62ch;line-height:1.5;}
+section{margin-bottom:32px;}
+
+/* ---------- commitment plate ---------- */
+.plate{position:relative;background:linear-gradient(168deg,#26313C,#1A222B);border:1px solid #0C1116;
+  border-radius:3px;padding:22px 24px 0;box-shadow:0 10px 24px -14px rgba(16,22,28,.6);}
+.plate.idle{padding-bottom:22px;}
+.rivet{position:absolute;width:5px;height:5px;border-radius:50%;background:#485663;box-shadow:inset 0 1px 0 #6d7d8c;}
+.r1{top:9px;left:9px}.r2{top:9px;right:9px}.r3{bottom:9px;left:9px}.r4{bottom:9px;right:9px}
+.ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;}
+.plabel{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;letter-spacing:.22em;
+  text-transform:uppercase;color:#F2F5F7;}
+.pbatch{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:#8896A4;
+  text-transform:uppercase;margin-top:5px;line-height:1.7;max-width:52ch;}
+.cnum{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:46px;line-height:.9;
+  color:var(--amber);text-align:right;}
+.cnum.over{color:#E0674A;}
+.clab{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  color:#8896A4;margin-top:5px;text-align:right;}
+.slot{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid #2E3A46;margin-top:16px;}
+.slot:first-of-type{margin-top:20px;}
+.box{flex:none;width:22px;height:22px;margin-top:2px;border:2px solid #6E8092;background:transparent;
+  cursor:pointer;border-radius:2px;position:relative;padding:0;}
+.box:hover{border-color:var(--amber);}
+.box.on{background:var(--amber);border-color:var(--amber);}
+.box.on:after{content:'';position:absolute;left:6px;top:1px;width:6px;height:12px;
+  border:solid #1A222B;border-width:0 2.5px 2.5px 0;transform:rotate(43deg);}
+.scode{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--amber);margin-bottom:3px;}
+.stitle{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:23px;line-height:1.15;color:#F2F5F7;}
+.slot.on .stitle{color:#7E8D9B;text-decoration:line-through;}
+.snote{font-size:12.5px;color:#93A1AE;margin-top:5px;line-height:1.5;}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid #2E3A46;
+  margin:0 -24px;padding:13px 24px;flex-wrap:wrap;background:rgba(0,0,0,.16);}
+.fstat{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#8896A4;}
+
+/* ---------- controls ---------- */
+.btn{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;letter-spacing:.14em;
+  text-transform:uppercase;padding:9px 16px;border-radius:2px;border:1px solid var(--ink);
+  background:var(--ink);color:#fff;cursor:pointer;}
+.btn:hover{background:#2B333C;}
+.btn:disabled{opacity:.35;cursor:not-allowed;}
+.btn.ghost{background:transparent;color:var(--ink);}
+.btn.ghost:hover{background:rgba(20,24,29,.07);}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:#1A222B;}
+.btn.amber:hover{background:#C67C05;}
+.btn.amber:disabled:hover{background:var(--amber);}
+.btn.sm{font-size:12px;padding:5px 11px;letter-spacing:.1em;}
+.btn.dk{background:transparent;border-color:#5A6875;color:#C2CCD5;}
+.btn.dk:hover{background:rgba(255,255,255,.07);}
+
+.panel{background:var(--plate);border:1px solid var(--rule);border-radius:2px;}
+.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:12px 14px;background:#F7F9FA;
+  border-bottom:1px solid var(--rule);}
+.bar.foot{border-bottom:none;border-top:1px solid var(--rule);}
+input,textarea{font-family:'IBM Plex Sans',sans-serif;font-size:13.5px;padding:8px 11px;
+  border:1px solid var(--rule);border-radius:2px;background:#fff;color:var(--ink);}
+textarea{width:100%;min-height:82px;resize:vertical;line-height:1.5;}
+:focus-visible{outline:2px solid var(--safety);outline-offset:2px;}
+
+.pill{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.11em;text-transform:uppercase;
+  padding:6px 10px;border:1px solid var(--rule);background:#fff;color:var(--steel);border-radius:2px;cursor:pointer;}
+.pill:hover{border-color:var(--safety);color:var(--safety);}
+.pill.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+
+/* ---------- rows ---------- */
+.row{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid var(--rule);}
+.row:last-child{border-bottom:none;}
+.row.picked{background:#F3F7FC;box-shadow:inset 3px 0 0 var(--safety);}
+.row.done{opacity:.5;}
+.pick{flex:none;width:19px;height:19px;margin-top:3px;border:2px solid var(--steel);border-radius:2px;
+  background:#fff;cursor:pointer;position:relative;padding:0;}
+.pick:hover{border-color:var(--safety);}
+.pick.on{background:var(--safety);border-color:var(--safety);}
+.pick.on:after{content:'';position:absolute;left:5px;top:0;width:5px;height:11px;border:solid #fff;
+  border-width:0 2.5px 2.5px 0;transform:rotate(43deg);}
+.pick:disabled{opacity:.28;cursor:not-allowed;}
+.body{flex:1;min-width:0;}
+.code{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.13em;color:var(--safety);}
+.rt{font-size:14.5px;font-weight:500;line-height:1.4;}
+.row.done .rt{text-decoration:line-through;}
+.rd{font-size:12.5px;color:var(--steel);margin-top:3px;line-height:1.5;}
+.rm{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#8A939C;margin-top:5px;letter-spacing:.06em;}
+.acts{display:flex;gap:6px;align-items:center;flex:none;}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  padding:4px 8px;border-radius:2px;cursor:pointer;border:1px solid var(--rule);background:#fff;
+  color:var(--steel);white-space:nowrap;}
+.tag:hover{border-color:var(--safety);color:var(--safety);}
+.tag.on{background:var(--safety);border-color:var(--safety);color:#fff;}
+.tag.on:hover{color:#fff;}
+.tag.flat{cursor:default;}
+
+/* ---------- accordion ---------- */
+.bhead{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:11px 14px;background:#EFF2F4;border:none;border-bottom:1px solid var(--rule);cursor:pointer;
+  text-align:left;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--ink);}
+.bhead:hover{background:#E7EBEE;}
+.bcount{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--steel);}
+.phasehead{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:#fff;background:var(--ink);padding:7px 14px;}
+
+/* ---------- program map ---------- */
+.pmap{display:grid;grid-template-columns:repeat(4,1fr);}
+@media(max-width:860px){.pmap{grid-template-columns:1fr 1fr;}}
+@media(max-width:520px){.pmap{grid-template-columns:1fr;}}
+.pcard{padding:15px 14px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+.pcard:last-child{border-right:none;}
+.pno{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--safety);}
+.pname{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:21px;line-height:1.05;
+  text-transform:uppercase;letter-spacing:.02em;margin:4px 0 2px;}
+.ptag{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);}
+.pdesc{font-size:12.5px;color:var(--steel);line-height:1.5;margin:9px 0 10px;}
+.pbuck{font-size:11.5px;line-height:1.5;padding-top:9px;border-top:1px solid var(--rule);}
+.pbuck div{margin-bottom:3px;}
+.pweeks{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;
+  background:var(--ink);color:#fff;padding:3px 7px;border-radius:2px;margin-top:6px;}
+
+/* ---------- glossary + log ---------- */
+.grow{display:flex;gap:14px;padding:10px 14px;border-bottom:1px solid var(--rule);align-items:baseline;}
+.grow:last-child{border-bottom:none;}
+.gterm{flex:none;width:88px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;
+  letter-spacing:.08em;color:var(--safety);}
+.gdef{font-size:13px;line-height:1.5;}
+@media(max-width:520px){.grow{flex-direction:column;gap:3px;}.gterm{width:auto;}}
+.logrow{display:flex;justify-content:space-between;gap:14px;padding:11px 14px;border-bottom:1px solid var(--rule);
+  font-size:13px;flex-wrap:wrap;}
+.logrow:last-child{border-bottom:none;}
+.score{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;}
+.score.full{color:var(--green);}.score.part{color:var(--amber);}.score.zero{color:var(--rust);}
+
+.empty{padding:22px 16px;text-align:center;color:var(--steel);font-size:13px;line-height:1.6;}
+.err{padding:10px 14px;margin-bottom:18px;font-size:13px;color:var(--rust);}
+[hidden]{display:none !important;}
+@media (prefers-reduced-motion:no-preference){
+  .plate{animation:rise .4s ease-out both;}
+  @keyframes rise{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <div>
+      <h1>Execution Board</h1>
+      <div class="sub">Minolta Chem · Rahul Jain sir → 80/20 → weekly commitment</div>
+    </div>
+    <div>
+      <div class="meta" id="meta"></div>
+      <div class="headtools">
+        <button class="btn ghost sm" id="backupBtn">Back up</button>
+        <label class="btn ghost sm" style="display:inline-block">Restore
+          <input type="file" id="restoreInput" accept="application/json" hidden />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <div class="panel err" id="err" hidden></div>
+
+  <!-- commitment plate -->
+  <section id="plateWrap"></section>
+
+  <!-- program map -->
+  <section>
+    <div class="panel">
+      <button class="bhead" id="mapHead" aria-expanded="false"></button>
+      <div id="pmap" hidden></div>
+    </div>
+  </section>
+
+  <!-- 80/20 pool -->
+  <section>
+    <h2 class="eyebrow">80/20 · applies to Minolta</h2>
+    <p class="note">The few things that actually move the business. Tick the ones you're committing to this week — up to 6, which is the program's ceiling of one urgent task per day.</p>
+    <div class="panel">
+      <div id="poolList"></div>
+      <div class="bar foot" id="slotBar"></div>
+      <div class="bar foot">
+        <input type="date" id="deadline" aria-label="Deadline" />
+        <button class="btn amber" id="lockBtn" disabled>Lock the week</button>
+        <button class="btn ghost sm" id="clearBtn" hidden>Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- master list -->
+  <section>
+    <h2 class="eyebrow" id="masterHead">Master list</h2>
+    <p class="note">Everything Rahul Jain sir gave, grouped by bucket. Tap a bucket to open it, then tag what applies to Minolta.</p>
+    <div class="panel">
+      <div class="bar">
+        <button class="pill on" data-phase="all">All</button>
+        <button class="pill" data-phase="1">Phase 1</button>
+        <button class="pill" data-phase="2">Phase 2</button>
+        <button class="pill" data-phase="3">Phase 3</button>
+        <button class="pill" data-phase="4">Phase 4</button>
+        <input id="search" placeholder="Search tasks…" style="flex:1 1 160px;min-width:120px" />
+      </div>
+      <div id="masterList"></div>
+      <div class="bar foot" id="addClosed">
+        <button class="btn ghost sm" id="addOpenBtn">+ Add your own task</button>
+        <span class="code" id="addStat" style="color:var(--steel)"></span>
+      </div>
+      <div class="bar foot" id="addOpen" hidden style="flex-direction:column;align-items:stretch">
+        <textarea id="draft" placeholder="One task per line. Add a note after an em dash:&#10;Rebuild the OTD dashboard — pull from FMS daily"></textarea>
+        <div style="display:flex;gap:8px">
+          <button class="btn sm" id="addSaveBtn">Add tasks</button>
+          <button class="btn ghost sm" id="addCancelBtn">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- glossary -->
+  <section>
+    <div class="panel">
+      <button class="bhead" id="glossHead" aria-expanded="false"></button>
+      <div id="glossWrap" hidden>
+        <div class="bar"><input id="gsearch" placeholder="Look up a term…" style="flex:1;min-width:120px" /></div>
+        <div id="glossList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- log -->
+  <section id="logSection" hidden>
+    <h2 class="eyebrow">Closed weeks</h2>
+    <div class="panel" id="logList"></div>
+  </section>
+
+</div>
+
+<script>
+/* ============================================================
+   DATA — Rahul Jain sir's BMP action points
+   [phase, bucket, title, detail, week, owner]
+   ============================================================ */
+const SEED = [
+// ---------------- PHASE 1 ----------------
+["1","1 · Daily discipline","Reach office at 8 AM every day","Non-negotiable — one of the 5 Building Blocks of Business (5 BBB).","0","You"],
+["1","1 · Daily discipline","Stop phone addiction — CUT THE CHORD (CTC)","Delete Instagram, Facebook, YouTube, LinkedIn from your phone. Buy a Nokia 1100 as primary phone. Use laptop/iPad for social media max 3 times a day, scheduled.","0","You"],
+["1","1 · Daily discipline","No phone after 8 PM at home","Start using the phone only after you're fully ready in the morning. Don't take the phone on personal evening outings.","0","You"],
+["1","1 · Daily discipline","Batch your email — check only at 1 PM & 6 PM","Set up an auto-responder. Remove email from your phone entirely.","0","You"],
+["1","1 · Daily discipline","Implement the 4 AM routine (4AM is 4x)","4–7 AM auto-pilot work. 7–8 AM scheduling & delegation. 8–10 AM workout. 10 AM–6 PM office.","10","You"],
+["1","1 · Daily discipline","Go home by 6 PM","Protect your personal time. Discipline equals freedom.","6","You"],
+["1","1 · Task management","Start QUICK CAPTURE — one single tool for all tasks","Write everything into ONE place, diary or app. Empty it every evening into your work system. This eliminates stress.","0","You"],
+["1","1 · Task management","Create a COMPLETE to-do list","Consolidate tasks from diaries, laptops, phones and sticky notes into one master list using BMP worksheet formats.","0","You"],
+["1","1 · Task management","Implement the MAGIC OF BATCHING","Group similar tasks: all meetings together, all documentation, all follow-ups, all emails.","0-1","You"],
+["1","1 · Task management","Create a MONDAY FILE for documentation","All documents for the week come to you on Monday. Finish all weekly documentary tasks on Monday — Eat the Frog.","0-1","You"],
+["1","1 · Task management","Fill your TIME SHEET daily","Track how you actually spend time. Plan vs actual columns — subconscious learning from seeing where you went wrong.","0","You"],
+["1","1 · Weekly scheduling","Start WEEKLY SCHEDULING — never start a week unscheduled","Use a paper weekly scheduler initially, Google Calendar later. Schedule on Saturday evening or Monday morning.","0-1","You"],
+["1","1 · Weekly scheduling","From the to-do list, pick 6 URGENT tasks for the week","Max 1 urgent task per day. Give each task a start time and an end time.","0","You"],
+["1","1 · Weekly scheduling","Mark 6 tasks for the WAITING LIST","Tasks that can't be scheduled now but can be done if something shifts.","0","You"],
+["1","1 · Weekly scheduling","Remaining tasks go to the SOMEDAY list","Review this list every week. These move into next week's planning.","0","You"],
+["1","1 · Weekly scheduling","Leave 15–30 min gaps between tasks","Buffer for unexpected things. Schedule repetitive tasks in the afternoon.","0-1","You"],
+["1","1 · Weekly scheduling","Transfer the weekly calendar into a DAILY calendar every day","Every morning, confirm what you're doing today based on the weekly plan.","1","You"],
+["1","1 · Weekly scheduling","Block ALL Mondays till December","Reserve for strategic planning and operations batching.","0","You"],
+["1","1 · Thursday Magic","Block every Thursday 8 AM–12 PM for Thursday Magic","Four hours dedicated to auto-pilot system creation. A 5 BBB requirement.","0-1","You"],
+["1","1 · Thursday Magic","Do Thursday Magic from a coffee shop or co-working space","Go without your mobile phone. This is sacred system-building time.","2","You"],
+["1","1 · Thursday Magic","Block this in your calendar permanently","No meetings, no calls, no interruptions during this slot.","0","You"],
+["1","2 · Executive Assistant","HIRE an EA — externally, not from existing staff","3–5 years EA experience, reference-checked, married and preferably with kids, lives within 45 min of the office.","0-1","You"],
+["1","2 · Executive Assistant","Contact recruitment agencies for EA hiring","Your CRM and network will connect you. If budget is tight, hire an office coordinator instead.","0","You"],
+["1","2 · Executive Assistant","Start S-30: sit with the EA every morning for 30–45 min","Do this for 30 straight days. List ALL your daily work. Ask what tasks she can take from you.","0-3","You + EA"],
+["1","2 · Executive Assistant","EA's number one job is DEDICATED FOLLOW-UP","She tracks tasks and follows up with staff, clients and vendors. If she can't follow up after 2–3 months, replace her.","1-3","EA"],
+["1","2 · Executive Assistant","Delegate your personal tasks to the EA","Calendar management, call forwarding, client and vendor interactions, runner coordination.","1-3","You"],
+["1","2 · Executive Assistant","Set up the EA's company phone number and ID","For example ea@yourcompany.com. Give her access to your Google Calendar.","1","You"],
+["1","2 · Executive Assistant","Assign a runner boy to the EA","For physical errands, document collection and deliveries.","1","You"],
+["1","2 · Executive Assistant","Conduct a team alignment workshop about the EA","Explain why the EA is needed — she frees you to build systems for THEIR benefit.","2-3","You"],
+["1","2 · Executive Assistant","Develop the EA's script for delegating tasks","Standardise how she communicates on your behalf. Define WhatsApp communication protocols.","2-3","You + EA"],
+["1","2 · Executive Assistant","EA has lunch separately from the team","To maintain professional boundaries and authority.","1","EA"],
+["1","2 · Executive Assistant","Use the PARCHI SYSTEM for daily delegation","Every morning, prepare a written list of what to delegate. Hand parchis to staff as they arrive.","0","You + EA"],
+["1","3 · Financial setup","Calculate your GP and NP","Know these numbers. Ask your CA to help. Start measuring GP per sale.","0-3","You + CA"],
+["1","3 · Financial setup","Calculate monthly profit on the 1st Saturday of every month","GP, NP and free cash flow. Make this a non-negotiable monthly ritual.","4-5","You + CA"],
+["1","3 · Financial setup","Calculate your MVOT — Money Value of Time","Annual turnover ÷ 2300 working hours. Compare with the EA's MVOT, salary ÷ 200 hrs. Delegate anything below your MVOT.","4","You"],
+["1","3 · Financial setup","Document ALL challenges in finance and accounts","Write down every pain point. Also write down ALL the results you WANT from the finance department.","3","You"],
+["1","3 · Financial setup","Add 3 critical daily tasks to the accounts checklist","Daily invoicing upload, daily purchases and expenses upload, daily accounts reconciliation. Done 9–11 AM undisturbed.","4","Accounts"],
+["1","3 · Financial setup","Set up Tally on cloud","Ensure remote access to financial data.","4","You + IT"],
+["1","3 · Financial setup","Start budgeting — average of the last 6 months projected forward","Each HOD budgets their department's monthly spend. Create budgets on the last Saturday of each month.","4","You + HODs"],
+["1","3 · Financial setup","Plan next month's profit on the last Saturday","Review plus plan — the two Saturdays that double profits.","4-5","You"],
+["1","3 · Financial setup","Write down personal financial goals for the next 10 years","Define passive income targets: survival, comfort, abundance. Calculate the capital needed. Put dates on them.","3","You"],
+["1","3 · Financial setup","Automate a monthly transfer to your savings account","Fixed amount, automatic, non-negotiable.","3","You"],
+["1","3 · Financial setup","Calculate your net worth","Net assets minus net liabilities on a specific date.","3","You"],
+["1","Reading & well-being","Read The E-Myth Revisited by Michael Gerber","Foundation book — work ON your business, not IN it.","0","You"],
+["1","Reading & well-being","Buy and read Who Not How, Buy Back Your Time, The One Thing","Dan Sullivan, Dan Martell, Gary Keller — delegation and focus.","0","You"],
+["1","Reading & well-being","Read Eat That Frog by Brian Tracy","Do your hardest task first thing. Applies to the Monday File concept.","1","You"],
+["1","Reading & well-being","Read Rich Dad Poor Dad, Psychology of Money, The Intelligent Investor","Financial literacy foundation.","4","You"],
+["1","Reading & well-being","Dinner with spouse once a week","No phone. This is non-negotiable personal time.","0","You"],
+["1","Reading & well-being","Sundays: half day with parents, half day with kids","Protect family time.","0","You"],
+["1","Reading & well-being","Attend ALL workshops with camera ON","Videos are not the same as attending. Phone silent, headphones on, two stable internet connections.","0","You"],
+["1","Reading & well-being","Register the partner or family member who's in the business","Get them aligned with the programme.","0","You"],
+["1","Reading & well-being","Hire and register an Implementor from your company","Middle-level, good at documentation, understands the business, ideally knows Excel.","0","You"],
+// ---------------- PHASE 2 ----------------
+["2","4 · Team alignment","Conduct the T.A.M. — Team Alignment Meeting","Half-day workshop with the ENTIRE team. Call it a team meeting with no agenda. Seniors at the back, juniors in front. Include office boys. Record with two cameramen.","2-5","You"],
+["2","4 · Team alignment","TAM Part 1 — recreate your company, establish faith","Founder or oldest employee shares the company journey from the heart: hardships, financial challenges, emotional connection.","2","You/Founder"],
+["2","4 · Team alignment","TAM Part 2 — create a new vision","Show a motivational video. WIIFT. Team vision sheet: ask what turnover they WANT in 10 years. List personal goals, don't collect the sheets. Write the new culture statement together.","2","You + Team"],
+["2","4 · Team alignment","TAM Part 3 — systems-driven future","Coach the team to conclude that SYSTEMS are the answer. Explain you need to stay OOO to build them. Introduce the EA. Get the team to ASK for systems.","2","You"],
+["2","4 · Team alignment","Provide a meal with staff after the TAM","Build emotional connection and celebration.","2","You"],
+["2","4 · Team alignment","Implement Help Slips","Anyone who comes with a problem must write it down with 3 possible solutions. Coaching approach: don't tell, ASK questions.","2-5","All staff"],
+["2","4 · Team alignment","Ask the team to list ALL tasks they currently handle","Foundation for delegation, job descriptions and system creation.","2-3","All staff"],
+["2","4 · Team alignment","Coaching communication: never make them wrong","Listen empathetically. Use the asking format. Show WIIFM. Alignment is a repetitive process.","Ongoing","You"],
+["2","4 · Team alignment","Wednesday delegation — prepare delegation for the next day","Part of the weekly rhythm.","2","You"],
+["2","5 · Delegation & accountability","Start Executive Meetings (EM) every Monday","Weekly one-on-one. Review the delegation sheet with red, yellow and green scores. Don't ask why. Encourage them. Ask what score they'll get next week.","9","You"],
+["2","5 · Delegation & accountability","Implement the Delegation Sheet","All delegated work documented with completion time. Verbal doesn't work. Attend the tech workshop for the digital version.","9","You + EA"],
+["2","5 · Delegation & accountability","Implement DnG — Delegation & Growth levels","L1 no delegation. L2 give me your recommendation and why. L3 decide and act, but let me know. L4 decide and act, no need to check back.","12","You"],
+["2","5 · Delegation & accountability","Start the Operational Meeting (OM) — weekly, different day from EM","You are available at a fixed time for anyone with issues. Primarily a listening meeting to support the team.","9","You"],
+["2","5 · Delegation & accountability","Hire an MIS executive, good at Excel — urgent","Collects data daily and uploads to Google Drive. Goes around collecting from each person.","7-9","You/HR"],
+["2","5 · Delegation & accountability","Hire a Process Coordinator (PC) — fast","Auditor role: monitors what everyone is doing, follows up by phone, raises help tickets. Does NOT do the work herself. Sits near your cabin at HQ.","7-12","You/HR"],
+["2","5 · Delegation & accountability","Do S-30 daily with MDO — MIS, PC and CRM","30-minute morning meeting covering coordination, follow-ups and data issues.","9-12","You"],
+["2","5 · Delegation & accountability","Divide work: ops work vs growth work","Mark each task Love, Dislike, Energy or Drain. Delegate all FCD — follow-up, coordination, data — and all drain work. First half of the day is growth, after lunch is ops.","6","You"],
+["2","5 · Delegation & accountability","Create the org chart, job descriptions and KRA/KPI for all","Foundation for accountability. Define primary responsibility per person.","3","You"],
+["2","5 · Delegation & accountability","Partner companies: monthly board meetings","Each partner declares what they'll achieve next month. Review against the promise. One person reports to one partner only.","3","Partners"],
+["2","6 · Sales & clients","Schedule 2 days a week for PURE SALES","Meet clients in a café. Focus on the best enquiries of the week.","0-5","You"],
+["2","6 · Sales & clients","Do the SORRY CALLS","Call old and lost clients. Apologise. Rebuild the relationship.","0","You"],
+["2","6 · Sales & clients","Start reference meetings — make it rain referrals","Systematically ask existing clients for referrals.","0","You"],
+["2","6 · Sales & clients","Implement the enquiry capture sheet and client database","Track every enquiry that comes in. Never lose a lead.","0-1","You + EA"],
+["2","6 · Sales & clients","Measure On-Time Delivery (OTD)","Track date promised vs actual delivery date. Both perceived and actual OTD.","0-9","You + PC"],
+["2","6 · Sales & clients","Identify ROCKET clients and products","20% of clients and products give 80% of GP. Colour-code them. Give them special attention.","7-15","You"],
+["2","6 · Sales & clients","Start sales by manifestation (MANI)","RA Magic: visualise and affirm monthly profit and sales targets.","9","You"],
+["2","6 · Sales & clients","Measure Daily Dispatch (DD)","Track it and focus on increasing it every day.","9","You + PC"],
+["2","6 · Sales & clients","Start Zoom calls with clients","Make your Zoom setup professional.","13","You"],
+["2","7 · Financial control","Start the 4 Accounts System (4AS) from Profit First","Every 15 days deposit into: company reserve at 5-10-15%, never withdraw and only invest; CC payment at 5%; fixed expenses; vendor payment. Open with ICICI or HDFC.","7","You"],
+["2","7 · Financial control","Implement FIFO for vendor payments","The first bill date-wise gets paid first. For old dragging payments, draw a line from a specific date — regular after, old settled ASAP.","7","You + Accounts"],
+["2","7 · Financial control","Start your collection system — the collection engine","Accounts makes bills, CRM does back-end follow-up: confirms invoice receipt, establishes payment date, follows up 5–10 days before due via mail, phone and SMS. Escalation chart for reminder mails.","5","You + CRM"],
+["2","7 · Financial control","Close CC — cash credit — accounts","You and your company are separate financial entities.","6","You"],
+["2","7 · Financial control","Work toward a debt-free company with 3–6 months cash reserves","All money saved from dead inventory goes to the cash reserve account. Sacred rule.","6-7","You"],
+["2","7 · Financial control","Start the accounts checklist","Daily invoicing, purchases and reconciliation, done 9–11 AM. No one disturbs accounts staff during this time.","5","Accounts"],
+["2","7 · Financial control","Set up vendor bill submission dates and cheque signing dates","Monitor expenses on the 7th and 21st of every month.","4","You + Accounts"],
+["2","7 · Financial control","Fill up the FSS — Finance Summary Sheet, Level 1","Foundation for financial visibility.","7","You + CA"],
+["2","7 · Financial control","Meet investment advisors","Start creating a system for passive income.","5","You"],
+["2","7 · Financial control","Read The Secret and Profit First","Mindset plus financial system foundation.","6","You"],
+// ---------------- PHASE 3 ----------------
+["3","8 · Process mapping","List ALL master processes in your company","Create a master process sheet covering every department. Share it immediately.","10","You"],
+["3","8 · Process mapping","Create flowcharts for Purchase, O2D and D2C","Order to delivery and delivery to collection. Max 8–10 steps per flowchart. Leave out production and project for now.","10","You"],
+["3","8 · Process mapping","For each step answer 4 questions: what, who, how, when","Fill all the whats first, then all the who, how and when. For how, initially just write checklist or template required.","10","You"],
+["3","8 · Process mapping","Convert to a digital flowchart — SmartDraw, Google Draw or yEd","Make it yourself, do NOT involve the team at this stage. Redraft on fresh paper for clarity.","10-11","You"],
+["3","8 · Process mapping","Create the FMS — Flowchart Monitoring Sheet","Tracks each step with planned vs actual dates. Each FMS must have a PC and a problem solver assigned.","11","You"],
+["3","8 · CARMA","Step 1 CREATE — build the flowchart and FMS","Start with purchase, then O2D. Roll out one FMS first; only start the second after the first is settled.","11-13","You"],
+["3","8 · CARMA","Step 2 ALIGN — conduct the FAM, Flowchart Alignment Meeting","Half-day workshop with process heads. Get them to create the flowchart together. Get buy-in.","11-13","You"],
+["3","8 · CARMA","Step 3 ROLL-OUT — launch the FMS with the PC","The PC starts collecting data daily. Delayed data is corrupted data. All data must be filled DAILY.","13-14","PC + MIS"],
+["3","8 · CARMA","Step 4 MEASURE — the MIS dashboard","Pull data from FMS and checklists into MIS. Define KRA, the results you want, and KPI, how you measure.","26-27","MIS exec"],
+["3","8 · CARMA","Step 5 ACCOUNTABILITY — EM with MIS scores","Use red, yellow and green in EM. Negative score logic: 10 tasks, 6 done gives -40. Humans grow by focusing on what's MISSING.","27-29","You"],
+["3","8 · CARMA","Attend the tech workshop for FMS and checklist digital tools","Register for cloud basics, FMS, checklist and dashboard workshops.","7-11","You"],
+["3","8 · CARMA","Roll out 2 FMS and 2 checklists — minimum target","Service sector: target 5–10 FMS plus all checklists.","16-17","You + SCT"],
+["3","8 · Checklists","List all processes with repetitive tasks","Maintenance, housekeeping, quality, administration, accounts, legal compliances, attendance, payroll, bill payments.","15","You"],
+["3","8 · Checklists","Align the team: ask them to list all THEIR repetitive tasks","Capture everything from every employee.","15","You + Team"],
+["3","8 · Checklists","Create daily, weekly and monthly checklists","Start on paper or chart paper first. Get every employee to fill their daily checklist.","15","You"],
+["3","8 · Checklists","Integrate FMS milestone steps onto checklists","Link the checklist to the FMS so nothing falls through the cracks.","15","PC"],
+["3","9 · Inventory (IMS)","Hire an external agency for physical stock checking","Three months of external audit. Cannot be done by internal inventory, accounts or purchase staff.","7-12","You"],
+["3","9 · Inventory (IMS)","Physical stock check every month — compulsory","Fill IMS data in batches: top 50 fast-moving, then top 50 expensive, then the next 50.","12-14","External + MIS"],
+["3","9 · Inventory (IMS)","Fill the IMS sheet with colour codes","RED means demand is high and you're losing clients — reorder urgently. PURPLE means stock isn't moving and leads to debt.","16","MIS exec"],
+["3","9 · Inventory (IMS)","Review MAX levels every 15 days","Red means increase the safety factor and max level. Purple means decrease. Done on gut feel.","16-18","You"],
+["3","9 · Inventory (IMS)","Sell ALL dead inventory","Sacred rule: all money from dead stock goes into the cash reserve account.","17-18","You"],
+["3","9 · Inventory (IMS)","Calculate and track inventory turns","","17-18","MIS exec"],
+["3","9 · Inventory (IMS)","Max inventory formula: consumption per day × lead time × safety factor","Consumption per day over the last 90–180 days. Safety factor 1–3 based on supplier reliability and item importance.","16","You"],
+["3","9 · Core processes","Core process 1 — identify and solve the BOTTLENECK","See where stock or work is piled up. Sit on your bottleneck for an entire day without speaking. Next day, give the solution. Increase bottleneck capacity.","14-15","You"],
+["3","9 · Core processes","Core process 2 — implement IMS","For retail, trading, wholesale and manufacturing, this is your ONLY focus.","14-17","You + MIS"],
+["3","9 · Core processes","Core process 3 — implement FULL KITTING","No job starts till everything is available: material, information, labour. Staff must stop and sit idle rather than multitask badly if not full-kitted.","19","You + Ops"],
+["3","9 · Core processes","Core process 4 — implement staggered delivery, minimum batch size","Improve flow by reducing batch sizes and delivering in smaller, more frequent batches.","19","You + Ops"],
+["3","9 · OWS","Retail and trading: last week's sales report is this Monday's purchase order","Sales-driven purchasing. Stop volume discount. Stop buying from manufacturers — buy from large distributors.","17","You"],
+["3","9 · OWS","Production: every 3-day sales report is the next 3-day production schedule","Short-cycle planning linked directly to demand.","17","You + Prod head"],
+["3","9 · OWS","Align suppliers: yearly confirmed written orders, weekly delivery","Use distributors for credit and timely delivery. For importers, use international aggregators.","17-18","You"],
+["3","9 · OWS","Stop bulk buying immediately","Address MOQ challenges through supplier negotiation.","19","You"],
+["3","9 · PMS","Observe: sit on the shop floor 3 days, 8 hours a day (SOS)","Mouth shut. Just observe the real rhythm. Shift your table to the shop floor.","20-22","You"],
+["3","9 · PMS","Meet the production head — 2–3 hour alignment meeting","Align that you'll personally do production planning for one month.","20-22","You + Prod head"],
+["3","9 · PMS","Create the PP: block a 6-hour OOO slot and plan alone","Plan supervisor-wise or job-card-wise, and shift-wise, eventually every 4 hours. The planner is the ONLY one who can change the schedule.","20-22","You"],
+["3","9 · PMS","Roll out PMS with a stand-up meeting with supervisors","Give them 3-day plans with plan vs actual columns. Discuss challenges and get buy-in.","21-22","You"],
+["3","9 · PMS","Appoint a DEO for shop floor data collection","Fresh hire. Collects data from every supervisor every 4 hours. Uploads to Google Drive.","21","You/HR"],
+["3","9 · PMS","Appoint a production PC","Follows up with staff for day-end targets. Raises help tickets when issues arise.","21","You/HR"],
+["3","9 · PMS","Level 1 goal: 80% on-time delivery","For all business types, this is the first milestone.","20","You"],
+["3","9 · PMS","Schedule 2 hotel check-ins (HCI) for PMS creation","You cannot create a world-class PMS without two HCIs. Two nights, three days, no phone, internet or TV.","15-23","You"],
+["3","9 · PMS","For projects: apply critical chain — the 50% rule plus project buffer","Break into small tasks, cut staff estimates in half, add the balance as a buffer at the end.","22","You"],
+["3","9 · PMS","Read The Goal, Critical Chain and Isn't It Obvious?","Theory of Constraints foundation. Show the movies to your staff.","14-19","You"],
+["3","10 · MIS & measurement","Create the Systems Master dashboard","Spreadsheet: every department, its processes, flowchart link, FMS link, checklist link, training video link, PC name, problem solver, executive.","26","You"],
+["3","10 · MIS & measurement","Show your Systems Master to 3 clients or vendors every week","Build credibility. Use it as a marketing tool.","19-21","You"],
+["3","10 · MIS & measurement","Define KRA and KPI for every key role","KRA: all work done as per plan. KPI: percentage of work NOT done on time. Keep it simple — this single metric works for almost everyone.","26-27","You"],
+["3","10 · MIS & measurement","Schedule the MAM — MIS Alignment Meeting, 2.5 hours","The most important step to complete auto-pilot. Seven-step script: recreate TAM energy, problem, impact, solution, context, create MIS together, declare rollout date.","27-29","You"],
+["3","10 · MIS & measurement","MIS rollout: phased approach in EM","Week 1 pilot with 5 people. Week 2 add 10 more. Week 3 reach 80% of staff.","29-30","You"],
+["3","10 · MIS & measurement","Use negative score logic for MIS","10 tasks with 6 done gives a score of -40, not +60. Humans grow by focusing on what's missing.","27","You"],
+["3","10 · MIS & measurement","MIS executive: sit together 2–4 hours to build the dashboard","Use pre-made formulas from the tech workshop. Pull data from FMS and checklists.","27","You + MIS"],
+["3","10 · MIS & measurement","Target 100% auto-pilot completion","What you measure gets done. What you schedule gets done.","30","You"],
+["3","10 · MIS & measurement","Saturday Magic: review profits and plan next month","First Saturday reviews last month. Last Saturday plans next month and budgets.","11-ongoing","You"],
+// ---------------- PHASE 4 ----------------
+["4","11 · System Creation Team","Form the SCT: senior PC, senior MIS and SAI","Stop creating systems yourself. The SAI is a senior or HOD who aligns doers and solves problems. If the MIS exec is your only one, hire a new one who knows JavaScript or Apps Script.","25","You"],
+["4","11 · System Creation Team","5-step rule: every new FMS or checklist starts with only 5 steps","Keep systems simple at launch. Complexity can be added later.","25","SCT"],
+["4","11 · System Creation Team","Weekly 3-hour meeting with the SCT for system sign-off","Eventually you should only need these three hours a week for all system creation.","25","You + SCT"],
+["4","11 · System Creation Team","Create an FMS of system creation to track progress","Track where each system is stuck.","25","SCT"],
+["4","11 · System Creation Team","Stop doing operational work 1.5–2 days a week","Free up time for system creation and review.","28","You"],
+["4","11 · System Creation Team","Record training videos for all processes in the Systems Master","Video library for onboarding and reference.","28","SCT"],
+["4","11 · Vendor management","Pay ALL vendors on or before time using FIFO","Reward rocket vendors: pay before time or give an advance.","28","You + Accounts"],
+["4","11 · Vendor management","Appoint a vendor executive","Single point of contact for all vendor issues. Monitors the vendor payment FMS.","28","You/HR"],
+["4","11 · Vendor management","Get an anti-bribery legal agreement from all vendors","If found gifting or bribing staff, payments are confiscated.","28","You"],
+["4","11 · Vendor management","Fill the vendor GP sheet","Determine which vendors are actually most profitable.","28","You + Accounts"],
+["4","11 · Vendor management","Set up New Vendor Development (NVD)","A dedicated person, unrelated to the purchase department, reporting to you. Locates vendors, collects data, arranges meetings. A technical person does the final site visit.","28","You/HR"],
+["4","11 · Vendor management","Review the GP sheet monthly","Pay attention to where the real profit comes from.","25","You"],
+["4","11 · Quality control","Pre-requisite: only set up QC after 80% OTD is achieved","Before on-time delivery, quality is a myth.","28","You"],
+["4","11 · Quality control","QC department reports directly to you","Never let it report through operations.","28","You"],
+["4","11 · Quality control","Identify the exact QC points in each process","Create a checklist for each point. Random or sequential checking.","28","QC + PC"],
+["4","11 · Quality control","Implement inspect before accept","The supervisor checks quality before taking over from the previous stage. A fail escalates to the QC person.","28","Supervisors"],
+["4","11 · Quality control","QC person uploads photos and videos via Google Forms","A senior at HQ audits all uploaded photos.","28","QC + MIS"],
+["4","11 · Maintenance","Split the maintenance team: preventive vs breakdown","Two distinct groups.","25","You"],
+["4","11 · Maintenance","List all machines and get vendor maintenance schedules","If there is no vendor, your team creates the schedule.","25","Maintenance"],
+["4","11 · Maintenance","Video audit: an intern records every preventive maintenance task","If the video shows the work was done, it passes.","25","Intern + PC"],
+["4","11 · Maintenance","Create a preventive maintenance checklist monitored by the PC","Outsource maintenance entirely if possible — that's the best solution.","25","PC"],
+["4","11 · HR auto-pilot","Hire a full-time HR person dedicated only to recruitment","Create a recruitment FMS. Science of recruitment: hire 3–4 to find one good one. Multi-channel: Naukri, Indeed, LinkedIn, print, internal referrals.","29","You/HR"],
+["4","11 · HR auto-pilot","Create a standardised induction checklist","Offer letter with 3-month probation and prior resignation within 7 days, then joining letter, then confirmation letter. Collect and digitise all documents.","29","HR"],
+["4","11 · HR auto-pilot","Hold a Meeting with MD for new hires","Explain culture and values — integrity, loyalty, performance — and the growth path. Show the TAM recording. Explain the org chart, JD, flowcharts, FMS and checklists.","29","You"],
+["4","11 · HR auto-pilot","Implement the appraisal and increment system","Quarterly appraisals with a hard copy review. Yearly increments from the joining date, max 10–20%. Formula: 80% MIS scores plus 20% delegation sheet scores.","29","You + HR"],
+["4","11 · HR auto-pilot","Distribute company policies to all staff","Map training needs. Establish training frequency for grooming, knowledge, skill sets, team building and leadership.","29","HR"],
+["4","11 · HR auto-pilot","Standardise the exit process","15-day notice. Conduct an exit interview. Never rehire, but leave on a good note.","29","HR"],
+["4","11 · HR auto-pilot","Set up the Labour Management System (LMS)","Hire a labour officer who is street-smart at daily labour sourcing. Always carry 10–20% extra labour. Seasonal planning: mix religious backgrounds for vacation coverage.","24","You + Labour officer"],
+["4","12 · Sales systems","Divide the sales function into NBD and CRR","New business development and client retention and reorder. Sales staff currently spend only 10–20% of their time actually selling because they multitask.","30","You"],
+["4","12 · Sales systems","Create the SCOT sheet for CRR — existing clients","Track contact details, average order size, order frequency, usual order date and calling schedule.","30","Sales + PC"],
+["4","12 · Sales systems","Create a sales FMS for NBD — new leads","Track planned vs actual: first meeting, proposal, demo, negotiation, closure.","30","Sales + PC"],
+["4","12 · Sales systems","Track SING — Sales Is a Number Game, weekly","MeCA metrics: meetings with unique clients, conversion ratio, average rupee sale. Add P for gross profit to get MCAP.","30","You + MIS"],
+["4","12 · Sales systems","Maintain the GP sheet in descending order of rupee GP","Products, client types and vendors. Track variable costs and inventory turns.","18-30","You + MIS"],
+["4","12 · Sales systems","Fill up the GP sheet and do the 80/20 analysis","Focus on all high-GP, fast-moving products. Stop selling slow-moving, low-GP products unless strategic.","18","You"],
+["4","12 · Sales systems","Hire an AmEx-type CRM for everything after the order comes in","Let the CRM handle client servicing so the sales team can sell.","13-25","You/HR"],
+["4","12 · Sales systems","Start the enquiry capture sheet and sales FMS with a sales PC","Systematic lead tracking with accountability.","18","You + PC"],
+["4","12 · Sales systems","Plan the year: double profits, increase revenue 50% a year","Three-year profit plan. Fill up the Plan the Year sheet.","6-24","You"],
+["4","12 · Sales systems","Create a vision of your company till 2030","Full day in a coffee shop without your phone.","6","You"],
+["4","Sector-specific","Service sector: free up seniors from FCD tasks","List ALL tasks performed by seniors. Hire an executive to handle follow-up for 4–5 seniors. Templatise complex tasks like costing, tendering and R&D into algorithms.","23-24","You"],
+["4","Sector-specific","Retail auto-pilot: remove the owner from all ops except sales","List all store tasks, create FMS and checklists, transfer to an executive. Appoint a store auditor for random audits.","24","You"],
+["4","Sector-specific","Exports: appoint an English-writing CRM and a sampling FMS","The merchandiser should NOT do FCD — 80% of their job is wasted on it.","25","You"],
+["4","Sector-specific","Government: appoint a retired government officer on retainer","Don't do liaison yourself. Create a liaison FMS. Hire an executive to support the liaison officer. You only fix terms for new accounts.","25","You"],
+["4","Mindset & manifestation","RA Magic: daily gratitude practice","I am grateful to the universe for making my company cash rich. Feel it, don't just say it.","6+","You"],
+["4","Mindset & manifestation","Monthly profits manifestation, every morning","Visualise monthly profit and sales targets being achieved.","13+","You"],
+["4","Mindset & manifestation","Put up a manifestation poster — MANI by poster","Display your targets: monthly profit, yearly profit, sales, auto-pilot complete. Look at it daily.","17+","You"],
+["4","Mindset & manifestation","My team is 24 carat gold — daily affirmation","Print it. Put it in your head and heart. Look at it every moment.","15","You"],
+["4","Mindset & manifestation","Spend on yourself — keep up to 1 lakh in cash, 100 rupee notes","Spend daily. Give extra to all. Abundance mindset.","15","You"],
+["4","Mindset & manifestation","Keep a digital diary for manifestation","Write yearly and monthly MANI. Start manifestation with your family.","11+","You"],
+["4","Mindset & manifestation","Pillow Magic","End-of-day gratitude practice before sleep.","Ongoing","You"],
+["4","Mindset & manifestation","Sleep before 11 PM, wake at 4 AM, shut the phone at 8 PM","This is the System Master discipline.","17+","You"],
+["4","Mindset & manifestation","Schedule monthly hotel check-ins (HCI)","Two nights, three days. No phone, no internet, no TV. Take chart papers, pens and post-its. The ultimate OOO tool.","15+","You"],
+["4","Mindset & manifestation","Be grateful to clients, staff, vendors, bankers, parents, spouse and children","Daily practice.","13+","You"],
+];
+const PHASE_NAME = {
+  "1": "Phase 1 · Self Mastery · weeks 0–4",
+  "2": "Phase 2 · Team Mastery · weeks 5–12",
+  "3": "Phase 3 · Operations Mastery · weeks 13–24",
+  "4": "Phase 4 · Scale & Sustain · weeks 25–30",
+};
+const PHASES = [
+  ["1", "Self Mastery", "Foundation", "0–4",
+   "Personal productivity, time management, phone de-addiction, scheduling, hiring an EA, initial financial awareness.",
+   ["1 · Personal productivity & time mgmt", "2 · Executive Assistant", "3 · Initial financial setup"]],
+  ["2", "Team Mastery", "Alignment & delegation", "5–12",
+   "Team Alignment Meeting, delegation systems, Executive Meetings, hiring PC and MIS, financial control, sales discipline.",
+   ["4 · Team alignment & culture", "5 · Delegation & accountability (EM)", "6 · Sales & client engagement", "7 · Financial control & collections"]],
+  ["3", "Operations Mastery", "Systems & auto-pilot", "13–24",
+   "Flowcharts, FMS, CARMA, PMS, IMS, OWS, checklists, bottleneck, full kitting, MIS rollout.",
+   ["8 · System creation (FMS/checklists/CARMA)", "9 · Operations & production (PMS/IMS/OWS)", "10 · MIS & performance measurement"]],
+  ["4", "Scale & Sustain", "Growth systems", "25–30",
+   "Vendor management, quality, HR auto-pilot, sales division, SCT formation, maintenance, sector-specific systems.",
+   ["11 · HR, vendor & quality systems", "12 · Sales systems & growth scaling"]],
+];
+const GLOSSARY = [
+  ["5 BBB", "5 Building Blocks of Business: 8 AM start, weekly scheduling, OOO / Thursday Magic, EA, Executive Meetings."],
+  ["BMS", "Business Management System: org chart → financial control → process mapping → MIS → Executive Meetings."],
+  ["CARMA", "Create → Align → Roll-out → Measure (MIS) → Accountability (EM). The 5 steps to create any auto-pilot system."],
+  ["FMS", "Flowchart Monitoring Sheet — tracks each step of a process with planned vs actual dates."],
+  ["PMS", "Production / Project / Operations Management Sheet — the heart of operations planning."],
+  ["IMS", "Inventory Management System — tracks stock levels with red (reorder urgently) and purple (dead stock) colour codes."],
+  ["OWS", "Order / Work System — links weekly sales data to purchase and production schedules."],
+  ["MIS", "Management Information System — the dashboard that measures KRA and KPI for all staff."],
+  ["S-30", "Daily 30-minute morning sit-down with the EA / MDO / PC team."],
+  ["MDO", "The support team: MIS executive + data entry operator + process coordinator."],
+  ["PC", "Process Coordinator — audits and follows up on each process step. Not a doer."],
+  ["EM", "Executive Meeting — weekly one-on-one review of delegation sheet scores (red / yellow / green)."],
+  ["TAM", "Team Alignment Meeting — half-day workshop to get team buy-in for systems."],
+  ["FAM", "Flowchart Alignment Meeting — workshop to align the team to a specific flowchart or process."],
+  ["MAM", "MIS Alignment Meeting — 2.5 hour meeting to roll out the MIS scoring system."],
+  ["HCI", "Hotel Check-In — 2 nights / 3 days in a hotel, no phone or internet, for focused system creation."],
+  ["SCT", "System Creation Team — senior PC + senior MIS + System Alignment In-Charge."],
+  ["4AS", "4 Accounts System (from Profit First): reserve + CC payment + fixed expenses + vendor payment."],
+  ["FIFO", "First In First Out — vendor payment rule: the oldest bill gets paid first."],
+  ["DnG", "Delegation and Growth — 4 levels, from 'wait to be told' to full delegation."],
+  ["MVOT", "Money Value of Time = annual turnover ÷ 2300 working hours."],
+  ["FCD", "Follow-up, Coordination and Data entry — tasks seniors must delegate to free up time."],
+  ["RA Magic", "Manifestation practice: gratitude plus visualisation for profit and sales goals."],
+];
+
+/* build stable ids P1-01 … P4-52 */
+const MASTER = (function () {
+  const n = {};
+  return SEED.map(function (r) {
+    const phase = r[0];
+    n[phase] = (n[phase] || 0) + 1;
+    return { id: "P" + phase + "-" + String(n[phase]).padStart(2, "0"),
+             phase: phase, bucket: r[1], title: r[2], detail: r[3], week: r[4], owner: r[5] };
+  });
+})();
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const KEY = "minolta-rj-board-v2";
+const BLANK = { pareto: [], done: [], sprint: null, log: [], custom: [], slots: 2 };
+let S = Object.assign({}, BLANK);
+
+let picked = [];
+let phaseFilter = "all";
+let query = "";
+let gQuery = "";
+let openBuckets = {};
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) S = Object.assign({}, BLANK, JSON.parse(raw));
+  } catch (e) { /* first run, or storage blocked */ }
+}
+function persist() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); showErr(""); }
+  catch (e) { showErr("Changes did not save. Your browser may be blocking storage."); }
+}
+function showErr(msg) {
+  const el = document.getElementById("err");
+  el.textContent = msg;
+  el.hidden = !msg;
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function iso(d) {
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function parseISO(s) { const p = s.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function daysLeft(t) {
+  const now = new Date();
+  return Math.round((parseISO(t) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+}
+function pretty(s) {
+  return parseISO(s).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+}
+function weekCode() {
+  const n = new Date();
+  const t = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  t.setDate(t.getDate() + 4 - (t.getDay() || 7));
+  const wk = Math.ceil(((t - new Date(t.getFullYear(), 0, 1)) / 86400000 + 1) / 7);
+  return t.getFullYear() + "-W" + String(wk).padStart(2, "0");
+}
+function allTasks() { return MASTER.concat(S.custom); }
+function taskById(id) {
+  const list = allTasks();
+  for (let i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+  return null;
+}
+function isDone(id) { return S.done.indexOf(id) !== -1; }
+function inSprint(id) { return !!S.sprint && S.sprint.ids.indexOf(id) !== -1; }
+function slots() { return S.slots || 2; }
+
+/* ============================================================
+   RENDER — commitment plate
+   ============================================================ */
+function renderPlate() {
+  const wrap = document.getElementById("plateWrap");
+  const rivets = '<span class="rivet r1"></span><span class="rivet r2"></span>' +
+                 '<span class="rivet r3"></span><span class="rivet r4"></span>';
+
+  if (!S.sprint) {
+    wrap.innerHTML =
+      '<div class="plate idle">' + rivets +
+      '<div class="ptop"><div>' +
+      '<div class="plabel">Nothing locked yet</div>' +
+      '<div class="pbatch">Tag your 80/20 tasks in the master list, then pick 2 to 6 and set a deadline.</div>' +
+      '</div></div></div>';
+    return;
+  }
+
+  const left = daysLeft(S.sprint.deadline);
+  const hits = S.sprint.ids.filter(isDone).length;
+  const label = left < 0 ? "days overdue" : left === 0 ? "due today" : left === 1 ? "day left" : "days left";
+
+  let slotsHtml = "";
+  S.sprint.ids.forEach(function (id) {
+    const t = taskById(id);
+    if (!t) return;
+    const on = isDone(id);
+    slotsHtml +=
+      '<div class="slot' + (on ? " on" : "") + '">' +
+      '<button class="box' + (on ? " on" : "") + '" data-act="done" data-id="' + esc(id) + '" ' +
+      'aria-label="' + (on ? "Reopen " : "Mark complete: ") + esc(t.title) + '"></button>' +
+      '<div style="min-width:0">' +
+      '<div class="scode">' + esc(t.id) + '</div>' +
+      '<div class="stitle">' + esc(t.title) + '</div>' +
+      (t.detail ? '<div class="snote">' + esc(t.detail) + '</div>' : '') +
+      '</div></div>';
+  });
+
+  wrap.innerHTML =
+    '<div class="plate">' + rivets +
+    '<div class="ptop">' +
+      '<div>' +
+        '<div class="plabel">This week I finish</div>' +
+        '<div class="pbatch">Batch ' + esc(S.sprint.batch) + ' · locked ' + pretty(S.sprint.from) +
+        '<br />Due ' + pretty(S.sprint.deadline) + '</div>' +
+      '</div>' +
+      '<div>' +
+        '<div class="cnum' + (left < 0 ? " over" : "") + '">' + Math.abs(left) + '</div>' +
+        '<div class="clab">' + label + '</div>' +
+      '</div>' +
+    '</div>' +
+    slotsHtml +
+    '<div class="pfoot">' +
+      '<span class="fstat">' + hits + ' of ' + S.sprint.ids.length + ' complete</span>' +
+      '<button class="btn dk sm" data-act="close-week">Close week</button>' +
+    '</div></div>';
+}
+
+/* ============================================================
+   RENDER — 80/20 pool
+   ============================================================ */
+function renderPool() {
+  const list = document.getElementById("poolList");
+  const pool = allTasks().filter(function (t) { return S.pareto.indexOf(t.id) !== -1; });
+  const open = pool.filter(function (t) { return !isDone(t.id); });
+
+  if (!open.length) {
+    list.innerHTML = '<div class="empty">' +
+      (pool.length === 0
+        ? "Nothing tagged yet. Hit the 80/20 button on any task in the master list below."
+        : "Everything in your 80/20 list is done. Tag more, or add your own.") + '</div>';
+  } else {
+    list.innerHTML = open.map(function (t) {
+      const sel = picked.indexOf(t.id) !== -1;
+      const locked = inSprint(t.id);
+      const disabled = locked || (!sel && picked.length >= slots());
+      return '<div class="row' + (sel ? " picked" : "") + '">' +
+        '<button class="pick' + (sel ? " on" : "") + '"' + (disabled ? " disabled" : "") +
+          ' data-act="pick" data-id="' + esc(t.id) + '" aria-label="Select ' + esc(t.title) + '"></button>' +
+        '<div class="body">' +
+          '<div class="code">' + esc(t.id) + ' · ' + esc(t.bucket) + '</div>' +
+          '<div class="rt">' + esc(t.title) + '</div>' +
+          (t.detail ? '<div class="rd">' + esc(t.detail) + '</div>' : '') +
+        '</div>' +
+        '<div class="acts">' +
+          (locked ? '<span class="tag flat on">locked</span>' : '') +
+          '<button class="tag on" data-act="untag" data-id="' + esc(t.id) + '">80/20 ✕</button>' +
+        '</div></div>';
+    }).join("");
+  }
+
+  // slot count selector
+  let pills = '<span class="code" style="color:var(--steel)">THIS WEEK I TAKE ON</span>';
+  [2, 3, 4, 5, 6].forEach(function (n) {
+    pills += '<button class="pill' + (slots() === n ? " on" : "") + '" data-act="slots" data-n="' + n + '">' + n + '</button>';
+  });
+  pills += '<span class="code" style="color:var(--steel)">· ' + picked.length + ' SELECTED</span>';
+  document.getElementById("slotBar").innerHTML = pills;
+
+  const lockBtn = document.getElementById("lockBtn");
+  lockBtn.disabled = !picked.length || !!S.sprint;
+  lockBtn.textContent = picked.length
+    ? "Lock " + picked.length + (picked.length === 1 ? " task" : " tasks")
+    : "Lock the week";
+  lockBtn.title = S.sprint ? "Close the current week first" : "";
+  document.getElementById("clearBtn").hidden = !picked.length;
+}
+
+/* ============================================================
+   RENDER — master list
+   ============================================================ */
+function renderMaster() {
+  const q = query.trim().toLowerCase();
+  const searching = q.length > 0;
+
+  const filtered = allTasks().filter(function (t) {
+    if (phaseFilter !== "all" && t.phase !== phaseFilter) return false;
+    if (!q) return true;
+    return (t.title + " " + t.detail + " " + t.bucket).toLowerCase().indexOf(q) !== -1;
+  });
+
+  // group consecutive tasks by phase+bucket
+  const groups = [];
+  filtered.forEach(function (t) {
+    const last = groups[groups.length - 1];
+    if (last && last.key === t.phase + t.bucket) last.items.push(t);
+    else groups.push({ key: t.phase + t.bucket, phase: t.phase, bucket: t.bucket, items: [t] });
+  });
+
+  const el = document.getElementById("masterList");
+  if (!groups.length) { el.innerHTML = '<div class="empty">No tasks match that search.</div>'; }
+  else {
+    el.innerHTML = groups.map(function (g, gi) {
+      const show = searching || !!openBuckets[g.key];
+      const tagged = g.items.filter(function (t) { return S.pareto.indexOf(t.id) !== -1; }).length;
+      const newPhase = gi === 0 || groups[gi - 1].phase !== g.phase;
+
+      let html = "";
+      if (newPhase && !searching) {
+        html += '<div class="phasehead">' + esc(PHASE_NAME[g.phase] || "My own additions") + '</div>';
+      }
+      html += '<button class="bhead" data-act="bucket" data-key="' + esc(g.key) + '" aria-expanded="' + show + '">' +
+        '<span>' + (show ? "–" : "+") + '&nbsp;&nbsp;' + esc(g.bucket) + '</span>' +
+        '<span class="bcount">' + (tagged ? tagged + " TAGGED · " : "") + g.items.length + '</span></button>';
+
+      if (show) {
+        html += g.items.map(function (t) {
+          const tagged1 = S.pareto.indexOf(t.id) !== -1;
+          return '<div class="row' + (isDone(t.id) ? " done" : "") + '">' +
+            '<div class="body">' +
+              '<div class="code">' + esc(t.id) + '</div>' +
+              '<div class="rt">' + esc(t.title) + '</div>' +
+              (t.detail ? '<div class="rd">' + esc(t.detail) + '</div>' : '') +
+              '<div class="rm">WEEK ' + esc(t.week) + ' · ' + esc(t.owner) + '</div>' +
+            '</div>' +
+            '<div class="acts"><button class="tag' + (tagged1 ? " on" : "") + '" data-act="tag" data-id="' +
+              esc(t.id) + '" aria-pressed="' + tagged1 + '">80/20</button></div></div>';
+        }).join("");
+      }
+      return html;
+    }).join("");
+  }
+
+  document.getElementById("addStat").textContent =
+    filtered.length + " SHOWING · " + S.pareto.length + " TAGGED 80/20";
+  document.getElementById("masterHead").textContent = "Master list · " + MASTER.length + " action points";
+}
+
+/* ============================================================
+   RENDER — program map, glossary, log, meta
+   ============================================================ */
+function renderMap() {
+  document.getElementById("pmap").innerHTML = PHASES.map(function (p) {
+    return '<div class="pcard">' +
+      '<div class="pno">PHASE ' + esc(p[0]) + '</div>' +
+      '<div class="pname">' + esc(p[1]) + '</div>' +
+      '<div class="ptag">' + esc(p[2]) + '</div>' +
+      '<div class="pdesc">' + esc(p[4]) + '</div>' +
+      '<div class="pbuck">' + p[5].map(function (b) { return '<div>' + esc(b) + '</div>'; }).join("") + '</div>' +
+      '<span class="pweeks">WEEKS ' + esc(p[3]) + '</span></div>';
+  }).join("");
+}
+function renderGloss() {
+  const s = gQuery.trim().toLowerCase();
+  const hits = GLOSSARY.filter(function (g) {
+    return !s || g[0].toLowerCase().indexOf(s) !== -1 || g[1].toLowerCase().indexOf(s) !== -1;
+  });
+  document.getElementById("glossList").innerHTML = hits.length
+    ? hits.map(function (g) {
+        return '<div class="grow"><div class="gterm">' + esc(g[0]) + '</div>' +
+               '<div class="gdef">' + esc(g[1]) + '</div></div>';
+      }).join("")
+    : '<div class="empty">No term matches that.</div>';
+}
+function renderLog() {
+  document.getElementById("logSection").hidden = !S.log.length;
+  document.getElementById("logList").innerHTML = S.log.map(function (l) {
+    const cls = l.hits === l.total ? "full" : l.hits === 0 ? "zero" : "part";
+    return '<div class="logrow">' +
+      '<div style="min-width:0"><span class="code" style="margin-right:10px">' + esc(l.batch) + '</span>' +
+      esc(l.titles.join("  ·  ")) + '</div>' +
+      '<div class="score ' + cls + '">' + l.hits + '/' + l.total + ' · DUE ' + pretty(l.deadline) + '</div></div>';
+  }).join("");
+}
+function renderMeta() {
+  document.getElementById("meta").innerHTML =
+    weekCode() + "<br />" + S.pareto.length + " in 80/20 · " + S.done.length + " done";
+  document.getElementById("mapHead").innerHTML =
+    '<span>' + (document.getElementById("pmap").hidden ? "+" : "–") +
+    '&nbsp;&nbsp;Program map · 4 phases, 12 buckets, 30 weeks</span>' +
+    '<span class="bcount">' + MASTER.length + ' ACTION POINTS</span>';
+  document.getElementById("glossHead").innerHTML =
+    '<span>' + (document.getElementById("glossWrap").hidden ? "+" : "–") +
+    '&nbsp;&nbsp;Abbreviations &amp; concepts</span>' +
+    '<span class="bcount">' + GLOSSARY.length + ' TERMS</span>';
+}
+function renderAll() {
+  renderPlate(); renderPool(); renderMaster(); renderLog(); renderMeta();
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+function toggleTag(id) {
+  const i = S.pareto.indexOf(id);
+  if (i === -1) S.pareto.push(id); else S.pareto.splice(i, 1);
+  if (i !== -1) picked = picked.filter(function (x) { return x !== id; });
+  persist(); renderAll();
+}
+function toggleDone(id) {
+  const i = S.done.indexOf(id);
+  if (i === -1) S.done.push(id); else S.done.splice(i, 1);
+  persist(); renderAll();
+}
+function togglePick(id) {
+  const i = picked.indexOf(id);
+  if (i !== -1) picked.splice(i, 1);
+  else if (picked.length < slots()) picked.push(id);
+  renderPool();
+}
+function setSlots(n) {
+  S.slots = n;
+  picked = picked.slice(0, n);
+  persist(); renderPool();
+}
+function lockWeek() {
+  if (!picked.length || S.sprint) return;
+  S.sprint = {
+    ids: picked.slice(),
+    deadline: document.getElementById("deadline").value || iso(addDays(new Date(), 7)),
+    from: iso(new Date()),
+    batch: weekCode()
+  };
+  picked = [];
+  persist(); renderAll();
+  const pw = document.getElementById("plateWrap");
+  if (pw.scrollIntoView) pw.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function closeWeek() {
+  if (!S.sprint) return;
+  const ids = S.sprint.ids;
+  S.log.unshift({
+    batch: S.sprint.batch,
+    deadline: S.sprint.deadline,
+    closed: iso(new Date()),
+    hits: ids.filter(isDone).length,
+    total: ids.length,
+    titles: ids.map(function (i) { const t = taskById(i); return t ? t.title : "(removed)"; })
+  });
+  S.sprint = null;
+  persist(); renderAll();
+}
+function addCustom() {
+  const lines = document.getElementById("draft").value.split("\n")
+    .map(function (l) { return l.trim(); }).filter(Boolean);
+  if (!lines.length) return;
+  let n = S.custom.length;
+  lines.forEach(function (line) {
+    n += 1;
+    const parts = line.split(" — ");
+    S.custom.push({
+      id: "MC-" + String(n).padStart(2, "0"),
+      phase: "0", bucket: "My own additions",
+      title: parts[0].trim(), detail: parts.slice(1).join(" — ").trim(),
+      week: "—", owner: "You"
+    });
+  });
+  document.getElementById("draft").value = "";
+  document.getElementById("addOpen").hidden = true;
+  document.getElementById("addClosed").hidden = false;
+  persist(); renderAll();
+}
+function backup() {
+  const blob = new Blob([JSON.stringify(S, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "execution-board-" + iso(new Date()) + ".json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function restore(file) {
+  const r = new FileReader();
+  r.onload = function () {
+    try {
+      S = Object.assign({}, BLANK, JSON.parse(r.result));
+      picked = [];
+      persist(); renderAll();
+    } catch (e) { showErr("That file isn't a valid board backup."); }
+  };
+  r.readAsText(file);
+}
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+document.addEventListener("click", function (e) {
+  const el = e.target.closest("[data-act]");
+  if (el) {
+    const act = el.dataset.act;
+    if (act === "tag" || act === "untag") toggleTag(el.dataset.id);
+    else if (act === "done") toggleDone(el.dataset.id);
+    else if (act === "pick") togglePick(el.dataset.id);
+    else if (act === "slots") setSlots(Number(el.dataset.n));
+    else if (act === "close-week") closeWeek();
+    else if (act === "bucket") {
+      const k = el.dataset.key;
+      openBuckets[k] = !openBuckets[k];
+      renderMaster();
+    }
+    return;
+  }
+  const pill = e.target.closest("[data-phase]");
+  if (pill) {
+    phaseFilter = pill.dataset.phase;
+    document.querySelectorAll("[data-phase]").forEach(function (p) {
+      p.classList.toggle("on", p === pill);
+    });
+    renderMaster();
+  }
+});
+
+document.getElementById("search").addEventListener("input", function (e) {
+  query = e.target.value; renderMaster();
+});
+document.getElementById("gsearch").addEventListener("input", function (e) {
+  gQuery = e.target.value; renderGloss();
+});
+document.getElementById("lockBtn").addEventListener("click", lockWeek);
+document.getElementById("clearBtn").addEventListener("click", function () { picked = []; renderPool(); });
+document.getElementById("addOpenBtn").addEventListener("click", function () {
+  document.getElementById("addClosed").hidden = true;
+  document.getElementById("addOpen").hidden = false;
+  document.getElementById("draft").focus();
+});
+document.getElementById("addCancelBtn").addEventListener("click", function () {
+  document.getElementById("addOpen").hidden = true;
+  document.getElementById("addClosed").hidden = false;
+});
+document.getElementById("addSaveBtn").addEventListener("click", addCustom);
+document.getElementById("backupBtn").addEventListener("click", backup);
+document.getElementById("restoreInput").addEventListener("change", function (e) {
+  if (e.target.files && e.target.files[0]) restore(e.target.files[0]);
+  e.target.value = "";
+});
+document.getElementById("mapHead").addEventListener("click", function () {
+  const m = document.getElementById("pmap");
+  m.hidden = !m.hidden;
+  this.setAttribute("aria-expanded", String(!m.hidden));
+  renderMeta();
+});
+document.getElementById("glossHead").addEventListener("click", function () {
+  const g = document.getElementById("glossWrap");
+  g.hidden = !g.hidden;
+  this.setAttribute("aria-expanded", String(!g.hidden));
+  renderMeta();
+});
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+load();
+document.getElementById("deadline").value = iso(addDays(new Date(), 7));
+document.getElementById("deadline").min = iso(new Date());
+renderMap();
+renderGloss();
+renderAll();
+</script>
+</body>
+</html>
